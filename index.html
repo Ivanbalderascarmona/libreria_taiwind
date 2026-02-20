@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lúmina Digital - Página Principal</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter para cuerpo, Merriweather para titulares -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                header: "#0E3B3A",
+                textLogo: "#5EEAD4",
+                btn: "#F27B55",
+                searchBg: "#C2DBD6",
+                footerText: "#E2E8F0",
+                asideBg: "#F3FBFA",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Merriweather", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .hide-scroll::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scroll {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 font-sans text-gray-800 flex flex-col min-h-screen">
+    <header class="bg-brand-header">
+      <div class="flex justify-center items-center gap-4 px-6 py-4">
+        <div class="bg-white p-2 rounded">
+          <img
+            src="assets/logoBiblioteca.png"
+            alt="Logo Lúmina Digital"
+            class="w-12 h-auto"
+          />
+        </div>
+        <h3 class="text-2xl font-bold text-brand-textLogo font-serif">
+          <span>Lúmina Digital</span>
+        </h3>
+      </div>
+      <div
+        class="flex flex-col md:flex-row justify-between items-center px-6 py-4 border-t border-brand-searchBg/30 gap-4"
+      >
+        <div
+          class="flex items-center bg-brand-searchBg rounded-full px-4 py-2 w-full md:w-auto md:w-80"
+        >
+          <i class="fas fa-search text-brand-header mr-2"></i>
+          <input
+            type="text"
+            placeholder="Buscador"
+            class="bg-transparent outline-none w-full text-sm placeholder-brand-header/70 text-brand-header"
+          />
+        </div>
+        <nav class="w-full md:w-auto">
+          <!-- The original had a checkbox for mobile menu -->
+          <input type="checkbox" id="menu-toggle" class="peer hidden" />
+          <label
+            for="menu-toggle"
+            class="md:hidden cursor-pointer flex justify-center text-brand-textLogo text-3xl mb-2"
+          >
+            <i class="fas fa-bars"></i>
+          </label>
+          <ul
+            class="hidden peer-checked:flex md:flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-8 text-white text-sm font-semibold text-center mt-4 md:mt-0"
+          >
+            <li>
+              <a
+                href="index.html"
+                class="hover:text-brand-textLogo border-b-2 border-brand-textLogo pb-1"
+                >Tu librería</a
+              >
+            </li>
+            <li>
+              <a href="tienda.html" class="hover:text-brand-textLogo"
+                >Compra online</a
+              >
+            </li>
+            <li><a href="#" class="hover:text-brand-textLogo">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main
+      class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16"
+    >
+      <!-- Welcome Section -->
+      <section
+        class="flex flex-col lg:flex-row gap-8 items-center bg-white p-8 rounded-2xl shadow-sm border border-gray-100"
+      >
+        <div class="lg:w-1/2 space-y-6">
+          <h1
+            class="text-4xl md:text-5xl font-serif font-bold text-gray-900 leading-tight"
+          >
+            Bienvenido a tu biblioteca favorita
+          </h1>
+          <div
+            class="text-gray-600 space-y-4 text-sm md:text-base leading-relaxed"
+          >
+            <p>
+              Lúmina Digital es una biblioteca moderna que combina tecnología y
+              conocimiento, ofreciendo acceso ilimitado a libros, artículos y
+              revistas.
+            </p>
+            <p>
+              Nuestra misión es acercar la lectura a todos, promoviendo la
+              educación continua desde cualquier lugar y en cualquier momento.
+            </p>
+            <p>
+              Colaboramos con editoriales y autores para ofrecer un catálogo
+              actualizado, diverso y adaptado a distintos intereses y edades.
+            </p>
+            <p>
+              En Lúmina Digital, cada lectura ilumina el camino del aprendizaje,
+              fomentando curiosidad, sostenibilidad y crecimiento personal
+              constante.
+            </p>
+          </div>
+        </div>
+        <div class="lg:w-1/2">
+          <img
+            src="assets/biblioteca.jpg"
+            alt="Interior acogedor de la biblioteca"
+            class="w-full h-auto rounded-xl shadow-md object-cover"
+          />
+        </div>
+      </section>
+
+      <!-- Featured Books Section -->
+      <section>
+        <h2
+          class="text-2xl font-serif font-bold text-gray-800 mb-8 text-center md:text-left"
+        >
+          Descubre historias y conocimientos para todos los gustos
+        </h2>
+        <div
+          class="book-carousel flex overflow-x-auto gap-6 pb-6 cursor-grab active:cursor-grabbing hide-scroll"
+        >
+          <article
+            class="flex-none w-64 flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+          >
+            <div
+              class="flex justify-center bg-gray-100 p-4 h-64 border-b border-gray-100"
+            >
+              <img
+                src="assets/libro1.webp"
+                alt="Los Dioses del Norte"
+                class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+              />
+            </div>
+            <div class="p-4 flex flex-col items-center flex-grow text-center">
+              <div
+                class="font-bold text-sm text-gray-900 font-serif leading-tight mb-2"
+              >
+                Los Dioses del Norte
+              </div>
+              <div class="text-xl font-bold text-brand-header mt-auto">
+                24.99€
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="flex-none w-64 flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+          >
+            <div
+              class="flex justify-center bg-gray-100 p-4 h-64 border-b border-gray-100"
+            >
+              <img
+                src="assets/libro2.webp"
+                alt="Percy Jackson"
+                class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+              />
+            </div>
+            <div class="p-4 flex flex-col items-center flex-grow text-center">
+              <div
+                class="font-bold text-sm text-gray-900 font-serif leading-tight mb-2"
+              >
+                Percy Jackson y el ladrón del Rayo
+              </div>
+              <div class="text-xl font-bold text-brand-header mt-auto">
+                19.99€
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="flex-none w-64 flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+          >
+            <div
+              class="flex justify-center bg-gray-100 p-4 h-64 border-b border-gray-100"
+            >
+              <img
+                src="assets/libro3.jpg"
+                alt="La Reina Roja"
+                class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+              />
+            </div>
+            <div class="p-4 flex flex-col items-center flex-grow text-center">
+              <div
+                class="font-bold text-sm text-gray-900 font-serif leading-tight mb-2"
+              >
+                La Reina Roja
+              </div>
+              <div class="text-xl font-bold text-brand-header mt-auto">
+                14.99€
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="flex-none w-64 flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+          >
+            <div
+              class="flex justify-center bg-gray-100 p-4 h-64 border-b border-gray-100"
+            >
+              <img
+                src="assets/libro4.jpg"
+                alt="El despertar del Fuego"
+                class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+              />
+            </div>
+            <div class="p-4 flex flex-col items-center flex-grow text-center">
+              <div
+                class="font-bold text-sm text-gray-900 font-serif leading-tight mb-2"
+              >
+                El despertar del Fuego Eterno
+              </div>
+              <div class="text-xl font-bold text-brand-header mt-auto">
+                12.99€
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="flex-none w-64 flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+          >
+            <div
+              class="flex justify-center bg-gray-100 p-4 h-64 border-b border-gray-100"
+            >
+              <img
+                src="assets/libro5.jpg"
+                alt="Libro 5"
+                class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+              />
+            </div>
+            <div class="p-4 flex flex-col items-center flex-grow text-center">
+              <div
+                class="font-bold text-sm text-gray-900 font-serif leading-tight mb-2"
+              >
+                Cazadores de Sombras
+              </div>
+              <div class="text-xl font-bold text-brand-header mt-auto">
+                16.50€
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="flex-none w-64 flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+          >
+            <div
+              class="flex justify-center bg-gray-100 p-4 h-64 border-b border-gray-100"
+            >
+              <img
+                src="assets/libro6.jpg"
+                alt="Libro 6"
+                class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+              />
+            </div>
+            <div class="p-4 flex flex-col items-center flex-grow text-center">
+              <div
+                class="font-bold text-sm text-gray-900 font-serif leading-tight mb-2"
+              >
+                El Imperio Final
+              </div>
+              <div class="text-xl font-bold text-brand-header mt-auto">
+                18.90€
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Location Section -->
+      <section
+        class="flex flex-col md:flex-row gap-6 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 items-stretch"
+      >
+        <div
+          class="w-full md:w-1/2 relative bg-gray-100 rounded-xl overflow-hidden min-h-[300px] flex justify-center items-start border-2 border-dashed border-gray-300"
+        >
+          <div class="p-6 w-full z-10">
+            <div
+              class="bg-brand-searchBg rounded-full px-4 py-2 flex items-center shadow-sm w-full max-w-sm mx-auto"
+            >
+              <i class="fas fa-search text-gray-600 mr-2 text-sm"></i>
+              <input
+                type="text"
+                placeholder="Buscador"
+                class="bg-transparent outline-none w-full text-sm text-gray-700 font-medium"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="w-full md:w-1/2 bg-brand-searchBg/50 p-8 rounded-xl flex flex-col justify-center"
+        >
+          <h3 class="text-lg font-serif font-bold text-brand-header mb-6">
+            Lista de tiendas:
+          </h3>
+          <div
+            class="space-y-6 text-sm text-gray-800 font-medium tracking-wide leading-relaxed"
+          >
+            <div class="flex flex-col">
+              <p>
+                <i class="fas fa-dot-circle text-brand-btn mr-2 text-[10px]"></i
+                >Calle Alhambra 12, 18009
+              </p>
+              <p class="pl-5 text-xs text-gray-600">Granada, España</p>
+            </div>
+            <div class="flex flex-col">
+              <p>
+                <i class="fas fa-dot-circle text-brand-btn mr-2 text-[10px]"></i
+                >Avenida Constitución 45,
+              </p>
+              <p class="pl-5 text-xs text-gray-600">18014 Granada, España</p>
+            </div>
+            <div class="flex flex-col">
+              <p>
+                <i class="fas fa-dot-circle text-brand-btn mr-2 text-[10px]"></i
+                >Plaza Nueva 7, 18010
+              </p>
+              <p class="pl-5 text-xs text-gray-600">Granada, España</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-brand-header text-brand-footerText py-10 mt-auto">
+      <div
+        class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left text-sm items-center"
+      >
+        <!-- Column 1: Links -->
+        <div
+          class="flex flex-col md:flex-row gap-4 items-center md:items-start justify-center md:justify-start"
+        >
+          <p>Política de datos | Cookies | Contact</p>
+        </div>
+        <!-- Column 2: Social -->
+        <div class="flex justify-center space-x-6 text-xl">
+          <span
+            class="text-gray-300 hover:text-white transition transform hover:scale-110 cursor-pointer"
+            ><i class="fab fa-facebook"></i
+          ></span>
+          <span
+            class="text-gray-300 hover:text-pink-400 transition transform hover:scale-110 cursor-pointer"
+            ><i class="fab fa-instagram"></i
+          ></span>
+          <span
+            class="text-gray-300 hover:text-blue-400 transition transform hover:scale-110 cursor-pointer"
+            ><i class="fab fa-twitter"></i
+          ></span>
+        </div>
+        <!-- Column 3: Copyright -->
+        <div class="flex justify-center md:justify-end">
+          <p>© 2025 Lúmina Digital</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const slider = document.querySelector(".book-carousel");
+      let isDown = false;
+      let startX;
+      let scrollLeft;
+
+      slider.addEventListener("mousedown", (e) => {
+        isDown = true;
+        slider.classList.add("active");
+        startX = e.pageX - slider.offsetLeft;
+        scrollLeft = slider.scrollLeft;
+      });
+
+      slider.addEventListener("mouseleave", () => {
+        isDown = false;
+        slider.classList.remove("active");
+      });
+
+      slider.addEventListener("mouseup", () => {
+        isDown = false;
+        slider.classList.remove("active");
+      });
+
+      slider.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - slider.offsetLeft;
+        const walk = (x - startX) * 2; //scroll-fast
+        slider.scrollLeft = scrollLeft - walk;
+      });
+    </script>
+  </body>
+</html>

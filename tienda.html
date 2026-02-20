@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lúmina Digital - Tienda Online</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter para cuerpo, Merriweather para titulares -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                header: "#0E3B3A",
+                textLogo: "#5EEAD4",
+                btn: "#F27B55",
+                searchBg: "#C2DBD6",
+                footerText: "#E2E8F0",
+                asideBg: "#F3FBFA",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Merriweather", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-gray-50 font-sans text-gray-800 flex flex-col min-h-screen">
+    <!-- ==================== HEADER ==================== -->
+    <header class="bg-brand-header px-6 py-4">
+      <!-- Móvil: Oculto img, centrado el h1. Tablet: img a la izq, nombre a la derecha. Desktop: Centrados juntos -->
+      <div
+        class="max-w-7xl mx-auto flex items-center justify-center md:justify-between lg:justify-center"
+      >
+        <div
+          class="hidden md:flex lg:flex bg-white p-1 rounded items-center justify-center lg:mr-4"
+        >
+          <img
+            src="assets/logoBiblioteca.png"
+            alt="Logo Lúmina Digital"
+            class="w-16 h-auto"
+          />
+        </div>
+
+        <h1
+          class="text-3xl font-serif font-bold text-brand-textLogo text-center"
+        >
+          Lúmina Digital
+        </h1>
+      </div>
+    </header>
+
+    <!-- ==================== NAVEGACIÓN ==================== -->
+    <nav class="bg-brand-header border-t border-brand-searchBg/30 px-6 py-4">
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-col lg:flex-row lg:justify-between lg:items-center gap-4"
+      >
+        <!-- Hamburguesa móvil -->
+        <div class="w-full flex justify-end md:hidden lg:hidden">
+          <button id="menu-btn" class="text-brand-textLogo focus:outline-none">
+            <i class="fas fa-bars text-3xl"></i>
+          </button>
+        </div>
+
+        <!-- Buscador -->
+        <!-- Tablet: flex-col, buscador debajo. Desktop: izquierda -->
+        <div
+          id="search-bar"
+          class="hidden md:flex flex-1 w-full lg:w-auto items-center bg-brand-searchBg rounded-full px-4 py-2 order-2 md:order-2 lg:order-1"
+        >
+          <i class="fas fa-search text-brand-header mr-2"></i>
+          <input
+            type="text"
+            placeholder="Buscador"
+            class="bg-transparent outline-none w-full text-sm text-brand-header placeholder-brand-header/70"
+          />
+        </div>
+
+        <!-- Menú de la derecha: Inicio, Tienda, Registro -->
+        <ul
+          id="menu-list"
+          class="hidden md:flex flex-col md:flex-row lg:items-center w-full lg:w-auto space-y-4 md:space-y-0 md:space-x-8 text-white text-sm font-semibold order-1 md:order-1 lg:order-2 pb-4 md:pb-0 justify-center"
+        >
+          <li>
+            <a href="index.html" class="hover:text-brand-textLogo transition"
+              >Inicio</a
+            >
+          </li>
+          <li>
+            <a
+              href="tienda.html"
+              class="hover:text-brand-textLogo transition border-b-2 border-brand-textLogo pb-1"
+              >Tienda Online</a
+            >
+          </li>
+          <li>
+            <a href="#" class="hover:text-brand-textLogo transition"
+              >Registro</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main class="flex-grow w-full">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col lg:flex-row gap-8"
+      >
+        <!-- Sidebar Categorías (25% en lg) -->
+        <aside
+          class="w-full lg:w-1/4 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 h-fit lg:sticky lg:top-4"
+        >
+          <p
+            class="font-serif font-bold text-gray-900 mb-6 border-b border-gray-100 pb-2"
+          >
+            Filtrar por
+          </p>
+          <div
+            class="flex flex-col space-y-4 text-sm font-medium text-gray-700"
+          >
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input
+                type="checkbox"
+                checked
+                class="form-checkbox h-4 w-4 text-brand-header border-gray-300 rounded focus:ring-brand-header"
+              />
+              <span>Todos los productos</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input
+                type="checkbox"
+                class="form-checkbox h-4 w-4 text-brand-header border-gray-300 rounded focus:ring-brand-header"
+              />
+              <span>Acción</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input
+                type="checkbox"
+                class="form-checkbox h-4 w-4 text-brand-header border-gray-300 rounded focus:ring-brand-header"
+              />
+              <span>Aventura</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input
+                type="checkbox"
+                class="form-checkbox h-4 w-4 text-brand-header border-gray-300 rounded focus:ring-brand-header"
+              />
+              <span>Ciencia</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input
+                type="checkbox"
+                class="form-checkbox h-4 w-4 text-brand-header border-gray-300 rounded focus:ring-brand-header"
+              />
+              <span>Fantasía</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- Grid de productos (75% en lg) -->
+        <section class="w-full lg:w-3/4">
+          <!-- Grid Móvil 1, Tablet 2-3 (sm y md), Desktop 4 (lg y xl) -->
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6"
+          >
+            <!-- Tarjeta de Producto 1 (Estructura: Sup[Nom+Badg] -> Med[Img] -> Inf[Descr+Prec]) -->
+            <article
+              class="flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+            >
+              <!-- Superior: Nombre / Etiqueta -->
+              <div
+                class="p-4 bg-white border-b border-gray-100 min-h-[4rem] flex flex-col justify-center"
+              >
+                <h4
+                  class="font-bold text-sm text-gray-900 font-serif leading-tight text-center"
+                >
+                  Los Dioses del Norte
+                </h4>
+              </div>
+              <!-- Centro: Imagen uniforme -->
+              <div
+                class="flex justify-center bg-gray-50/50 p-4 relative h-64 border-b border-gray-100"
+              >
+                <img
+                  src="assets/libro1.webp"
+                  alt="Libro 1"
+                  class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+                />
+              </div>
+              <!-- Inferior: Descrip. y Precio destacdo -->
+              <div class="p-4 flex flex-col items-center flex-grow text-center">
+                <p
+                  class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-2"
+                >
+                  Libro de ficción
+                </p>
+                <p class="text-xl font-bold text-brand-header mt-auto mb-4">
+                  10.99€
+                </p>
+                <button
+                  class="bg-brand-btn hover:bg-orange-600 text-white text-xs uppercase tracking-wider font-bold py-2.5 w-full rounded-full transition shadow-sm"
+                >
+                  Comprar
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 2 -->
+            <article
+              class="flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+            >
+              <div
+                class="p-4 bg-white border-b border-gray-100 min-h-[4rem] flex flex-col justify-center"
+              >
+                <h4
+                  class="font-bold text-sm text-gray-900 font-serif leading-tight text-center"
+                >
+                  Percy Jackson
+                </h4>
+              </div>
+              <div
+                class="flex justify-center bg-gray-50/50 p-4 relative h-64 border-b border-gray-100"
+              >
+                <img
+                  src="assets/libro2.webp"
+                  alt="Libro 2"
+                  class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+                />
+              </div>
+              <div class="p-4 flex flex-col items-center flex-grow text-center">
+                <p
+                  class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-2"
+                >
+                  Libro de fantasía
+                </p>
+                <p class="text-xl font-bold text-brand-header mt-auto mb-4">
+                  18.99€
+                </p>
+                <button
+                  class="bg-brand-btn hover:bg-orange-600 text-white text-xs uppercase tracking-wider font-bold py-2.5 w-full rounded-full transition shadow-sm"
+                >
+                  Comprar
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 3 (Oferta) -->
+            <article
+              class="flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+            >
+              <div
+                class="p-4 bg-white border-b border-gray-100 min-h-[4rem] flex items-center justify-between"
+              >
+                <h4
+                  class="font-bold text-sm text-gray-900 font-serif leading-tight pl-2"
+                >
+                  La Reina Roja
+                </h4>
+                <span
+                  class="bg-yellow-200 text-brand-header text-[9px] uppercase tracking-widest font-bold px-2 py-1 rounded ml-2"
+                  >Oferta</span
+                >
+              </div>
+              <div
+                class="flex justify-center bg-gray-50/50 p-4 relative h-64 border-b border-gray-100"
+              >
+                <img
+                  src="assets/libro3.jpg"
+                  alt="Libro 3"
+                  class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+                />
+              </div>
+              <div class="p-4 flex flex-col items-center flex-grow text-center">
+                <p
+                  class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-2"
+                >
+                  Libro de fantasía
+                </p>
+                <div class="flex items-center gap-2 mt-auto mb-4">
+                  <span class="text-xs text-gray-400 line-through">18.99€</span>
+                  <span class="text-xl font-bold text-brand-btn">12.99€</span>
+                </div>
+                <button
+                  class="bg-brand-btn hover:bg-orange-600 text-white text-xs uppercase tracking-wider font-bold py-2.5 w-full rounded-full transition shadow-sm"
+                >
+                  Comprar
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 4 -->
+            <article
+              class="flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+            >
+              <div
+                class="p-4 bg-white border-b border-gray-100 min-h-[4rem] flex flex-col justify-center"
+              >
+                <h4
+                  class="font-bold text-sm text-gray-900 font-serif leading-tight text-center"
+                >
+                  Fuego Eterno
+                </h4>
+              </div>
+              <div
+                class="flex justify-center bg-gray-50/50 p-4 relative h-64 border-b border-gray-100"
+              >
+                <img
+                  src="assets/libro4.jpg"
+                  alt="Libro 4"
+                  class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+                />
+              </div>
+              <div class="p-4 flex flex-col items-center flex-grow text-center">
+                <p
+                  class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-2"
+                >
+                  Libro de fantasía
+                </p>
+                <p class="text-xl font-bold text-brand-header mt-auto mb-4">
+                  15.99€
+                </p>
+                <button
+                  class="bg-brand-btn hover:bg-orange-600 text-white text-xs uppercase tracking-wider font-bold py-2.5 w-full rounded-full transition shadow-sm"
+                >
+                  Comprar
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 5 -->
+            <article
+              class="flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+            >
+              <div
+                class="p-4 bg-white border-b border-gray-100 min-h-[4rem] flex flex-col justify-center"
+              >
+                <h4
+                  class="font-bold text-sm text-gray-900 font-serif leading-tight text-center"
+                >
+                  IA Moderna
+                </h4>
+              </div>
+              <div
+                class="flex justify-center bg-gray-50/50 p-4 relative h-64 border-b border-gray-100"
+              >
+                <img
+                  src="assets/libro5.jpg"
+                  alt="Libro 5"
+                  class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+                />
+              </div>
+              <div class="p-4 flex flex-col items-center flex-grow text-center">
+                <p
+                  class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-2"
+                >
+                  Libro de ciencia
+                </p>
+                <p class="text-xl font-bold text-brand-header mt-auto mb-4">
+                  12.99€
+                </p>
+                <button
+                  class="bg-brand-btn hover:bg-orange-600 text-white text-xs uppercase tracking-wider font-bold py-2.5 w-full rounded-full transition shadow-sm"
+                >
+                  Comprar
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 6 (Oferta) -->
+            <article
+              class="flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+            >
+              <div
+                class="p-4 bg-white border-b border-gray-100 min-h-[4rem] flex items-center justify-between"
+              >
+                <h4
+                  class="font-bold text-sm text-gray-900 font-serif leading-tight pl-2"
+                >
+                  Historia del Arte
+                </h4>
+                <span
+                  class="bg-yellow-200 text-brand-header text-[9px] uppercase tracking-widest font-bold px-2 py-1 rounded ml-2"
+                  >Oferta</span
+                >
+              </div>
+              <div
+                class="flex justify-center bg-gray-50/50 p-4 relative h-64 border-b border-gray-100"
+              >
+                <img
+                  src="assets/libro6.jpg"
+                  alt="Libro 6"
+                  class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+                />
+              </div>
+              <div class="p-4 flex flex-col items-center flex-grow text-center">
+                <p
+                  class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-2"
+                >
+                  Libro de ciencia
+                </p>
+                <div class="flex items-center gap-2 mt-auto mb-4">
+                  <span class="text-xs text-gray-400 line-through">15.99€</span>
+                  <span class="text-xl font-bold text-brand-btn">10.99€</span>
+                </div>
+                <button
+                  class="bg-brand-btn hover:bg-orange-600 text-white text-xs uppercase tracking-wider font-bold py-2.5 w-full rounded-full transition shadow-sm"
+                >
+                  Comprar
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 7 -->
+            <article
+              class="flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+            >
+              <div
+                class="p-4 bg-white border-b border-gray-100 min-h-[4rem] flex flex-col justify-center"
+              >
+                <h4
+                  class="font-bold text-sm text-gray-900 font-serif leading-tight text-center"
+                >
+                  Niebla
+                </h4>
+              </div>
+              <div
+                class="flex justify-center bg-gray-50/50 p-4 relative h-64 border-b border-gray-100"
+              >
+                <img
+                  src="assets/libro7.jpg"
+                  alt="Libro 7"
+                  class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+                />
+              </div>
+              <div class="p-4 flex flex-col items-center flex-grow text-center">
+                <p
+                  class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-2"
+                >
+                  Libro de fantasía
+                </p>
+                <p class="text-xl font-bold text-brand-header mt-auto mb-4">
+                  9.99€
+                </p>
+                <button
+                  class="bg-brand-btn hover:bg-orange-600 text-white text-xs uppercase tracking-wider font-bold py-2.5 w-full rounded-full transition shadow-sm"
+                >
+                  Comprar
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 8 -->
+            <article
+              class="flex flex-col border border-gray-200 shadow-sm rounded-lg overflow-hidden bg-white hover:shadow-md transition"
+            >
+              <div
+                class="p-4 bg-white border-b border-gray-100 min-h-[4rem] flex flex-col justify-center"
+              >
+                <h4
+                  class="font-bold text-sm text-gray-900 font-serif leading-tight text-center"
+                >
+                  Fantasia Real
+                </h4>
+              </div>
+              <div
+                class="flex justify-center bg-gray-50/50 p-4 relative h-64 border-b border-gray-100"
+              >
+                <img
+                  src="assets/libro8.jpg"
+                  alt="Libro 8"
+                  class="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
+                />
+              </div>
+              <div class="p-4 flex flex-col items-center flex-grow text-center">
+                <p
+                  class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-2"
+                >
+                  Libro de fantasía
+                </p>
+                <p class="text-xl font-bold text-brand-header mt-auto mb-4">
+                  13.99€
+                </p>
+                <button
+                  class="bg-brand-btn hover:bg-orange-600 text-white text-xs uppercase tracking-wider font-bold py-2.5 w-full rounded-full transition shadow-sm"
+                >
+                  Comprar
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== PIE DE PÁGINA ==================== -->
+    <footer class="bg-brand-header text-brand-footerText py-10 mt-auto">
+      <!-- Móvil: 1 col, Tablet: 3 col. Desktop: 3 col amplias -->
+      <div
+        class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left text-sm items-center"
+      >
+        <!-- Columna 1: Enlaces -->
+        <div class="flex flex-col space-y-3">
+          <a href="#" class="hover:text-brand-textLogo transition"
+            >Política de privacidad</a
+          >
+          <a href="#" class="hover:text-brand-textLogo transition"
+            >Términos y condiciones</a
+          >
+          <a href="#" class="hover:text-brand-textLogo transition"
+            >Uso de Cookies</a
+          >
+        </div>
+
+        <!-- Columna 2: Copyright -->
+        <div
+          class="flex flex-col items-center justify-center border-t md:border-t-0 border-gray-600/30 py-6 md:py-0"
+        >
+          <p class="font-serif font-bold text-white mb-1">Lúmina Digital</p>
+          <p class="text-brand-footerText/80 text-xs">
+            © 2025 Todos los derechos reservados
+          </p>
+        </div>
+
+        <!-- Columna 3: Redes Sociales -->
+        <div class="flex justify-center md:justify-end space-x-6 text-xl">
+          <a
+            href="#"
+            class="text-gray-300 hover:text-white transition transform hover:scale-110"
+            ><i class="fab fa-facebook-square"></i
+          ></a>
+          <a
+            href="#"
+            class="text-gray-300 hover:text-pink-400 transition transform hover:scale-110"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a
+            href="#"
+            class="text-gray-300 hover:text-blue-400 transition transform hover:scale-110"
+            ><i class="fab fa-twitter"></i
+          ></a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const menuBtn = document.getElementById("menu-btn");
+      const menuList = document.getElementById("menu-list");
+      const searchBar = document.getElementById("search-bar");
+
+      menuBtn.addEventListener("click", () => {
+        menuList.classList.toggle("hidden");
+        menuList.classList.toggle("flex");
+        searchBar.classList.toggle("hidden");
+        searchBar.classList.toggle("flex");
+      });
+    </script>
+  </body>
+</html>
